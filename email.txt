@@ -1,0 +1,27 @@
+Good morning Kenny!
+
+Thank you again for the phone call last week.  Phase 2 of our interview process is to evaluate engineering skills using a small project.  I aim for this not to take more than 8 hours of your free time, so that you can comfortably complete it in 10 days or less — while still creating enough substance for me to see how you approach problems.  The informal requirements document is attached.
+
+In the era of high-volume complex code-generation, it is not possible to evaluate an engineer’s skills with extremely simple toy projects.  As such, the attached document describes a more medium-sized app.  It has front-end, back-end, and sidecar components.  In order to complete the project in less than 8 hours, you have freedom to make decisions about what NOT to include in the resulting product.
+
+For example, you may or may not be able to include a complete set of features, a complete set of production-grade supporting facilities, a complete set of tests, or an incredibly in-depth analysis of the system and its design.  You’ll need to decide how to balance priorities to best demonstrate your abilities; the true goal is to  create ample content for us to discuss afterward — but that means you’ll have to at least pretend you are building this for a paying customer, and at least mention trade-offs made and concerns that must be addressed for future work before a final release could be made.
+
+I’ll want to see working code, lightweight design-process documentation, and any other artifacts you would deem necessary to do professional-grade work.  As in all engineering, there are no "right answers", things are never perfect — but there absolutely exist "wrong answers", and solutions that would be insufficient to meet minimum requirements with available resources.  And there is a vast gray area in the middle, where alternative choices may be more a matter of personal taste - but I believe that gradually etching away at the nuanced pros and cons of seemingly "arbitrary" decisions is a huge part of striving for excellence and developing better solutions on each new project.
+
+I am excited to learn about your thought process!
+
+Please email me for any additional clarification or guidance.
+
+∴
+
+David  V.  MᶜKay
+
+Software  Engineer
+
+m   +1  616  342  0242
+
+ 
+
+Masterpiece  Flower  Company ,   LLC
+
+o   +1  616  878  3388
