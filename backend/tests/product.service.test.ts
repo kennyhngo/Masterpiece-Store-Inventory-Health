@@ -1,7 +1,7 @@
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import { prisma } from "../src/prisma.js";
 
-import { productTrend } from "../src/services/product.service.js";
+import { productTrend } from "../src/services/product/product.service.js";
 
 vi.mock('../src/prisma.js', () => {
   return {

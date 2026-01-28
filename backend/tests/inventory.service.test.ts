@@ -2,7 +2,7 @@ import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { prisma } from '../src/prisma.js';
 
 import { AppError } from '../src/utils/errorHandler.js';
-import { summarizeStoreInventory } from '../src/services/inventory.service.js';
+import { summarizeStoreInventory } from '../src/services/store/inventory.service.js';
 
 vi.mock('../src/prisma.js', () => {
   return {
