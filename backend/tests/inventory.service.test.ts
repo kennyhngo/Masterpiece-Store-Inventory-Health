@@ -25,13 +25,12 @@ describe('summarizeStoreInventory', () => {
   it('should throw an AppError if store if not found', async () => {
     vi.mocked(prisma.store.findUnique).mockResolvedValue(null);
 
-    const invalidStoreId = "-1";
-    const invalidStoreIdAsNumber = Number(invalidStoreId);
+    const invalidStoreId = -1;
     await expect(summarizeStoreInventory(invalidStoreId))
       .rejects.toThrow(AppError);
 
     expect(prisma.store.findUnique).toBeCalledWith({
-      where: { id: invalidStoreIdAsNumber },
+      where: { id: invalidStoreId },
       include: { inventories: true }
     });
   });
@@ -40,7 +39,7 @@ describe('summarizeStoreInventory', () => {
     const mockStore = { id: 1, name: "Test Store" };
     vi.mocked(prisma.store.findUnique).mockResolvedValue(mockStore);
 
-    const storeId = "0";
+    const storeId = 0;
     const productId = 101;
 
     const mockCount = [{

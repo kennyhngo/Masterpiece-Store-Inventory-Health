@@ -15,21 +15,20 @@ export async function recordInventoryCounts(submission: InventorySubmission) {
   });
 }
 
-export async function summarizeStoreInventory(storeId: string) {
-  const storeIdAsNumber = Number(storeId);
+export async function summarizeStoreInventory(storeId: number) {
   const store = await prisma.store.findUnique({
-    where: { id: storeIdAsNumber },
+    where: { id: storeId },
     include: {
       inventories: true
     }
   });
 
   if (!store) {
-    throw new AppError("Store not found.", "P2003");
+    throw new AppError("Store not found", "P2003");
   }
 
   const latestCounts = await prisma.inventoryCount.findMany({
-    where: { storeId: storeIdAsNumber },
+    where: { storeId: storeId },
     orderBy: { date: 'desc' },
     distinct: ["productId"],
     include: {
@@ -37,7 +36,7 @@ export async function summarizeStoreInventory(storeId: string) {
     }
   });
 
-  const inventory = latestCounts.map((count) => ({
+  return latestCounts.map((count) => ({
     productId: count.productId,
     productName: count.product.name,
     quantity: count.quantity,
@@ -47,5 +46,4 @@ export async function summarizeStoreInventory(storeId: string) {
       count.product.parLevel
     ),
   }));
-  return inventory;
 }
