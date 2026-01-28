@@ -1,9 +1,9 @@
 import { Router } from "express";
 
-import type { InventorySubmission } from "../types/inventory.js";
-import { handlePrismaError } from "../utils/errorHandler.js";
+import type { InventorySubmission } from "../../types/inventory.type.js";
+import { handlePrismaError } from "../../utils/errorHandler.js";
 
-import { recordInventoryCounts } from "../services/inventory.service.js";
+import { recordInventoryCounts } from "../../services/store/inventory.service.js";
 
 const inventoryCountsRouter = Router();
 

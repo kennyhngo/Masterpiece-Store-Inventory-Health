@@ -1,7 +1,7 @@
-import { prisma } from "../prisma.js";
-import type { InventorySubmission } from "../types/inventory.js";
-import { AppError } from "../utils/errorHandler.js";
-import { calculateStatus } from "../utils/inventory.util.js";
+import { prisma } from "../../prisma.js";
+import type { InventorySubmission } from "../../types/inventory.type.js";
+import { AppError } from "../../utils/errorHandler.js";
+import { calculateStatus } from "../../utils/inventory.util.js";
 
 export async function recordInventoryCounts(submission: InventorySubmission) {
   const { storeId, date, counts } = submission;

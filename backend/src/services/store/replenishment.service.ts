@@ -1,5 +1,5 @@
-import { prisma } from "../prisma.js";
-import type { ReplenishmentResult, ReplenishmentSuggestion } from "../types/replenishment.type.js";
+import { prisma } from "../../prisma.js";
+import type { ReplenishmentResult, ReplenishmentSuggestion } from "../../types/replenishment.type.js";
 
 const MAX_TOTAL_UNITS = 100;
 const LEAD_TIME_DAYS = 3;

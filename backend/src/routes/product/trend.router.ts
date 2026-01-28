@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { productTrend } from "../services/product.service.js";
-import { handlePrismaError } from "../utils/errorHandler.js";
+import { productTrend } from "../../services/product/product.service.js";
+import { handlePrismaError } from "../../utils/errorHandler.js";
 
 const productTrendRouter = Router();
 

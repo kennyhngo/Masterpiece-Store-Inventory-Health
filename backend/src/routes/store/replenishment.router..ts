@@ -1,7 +1,7 @@
 import { Router } from "express";
 
-import { getReplenishmentSuggestions } from "../services/replenishment.service.js";
-import { handlePrismaError } from "../utils/errorHandler.js";
+import { getReplenishmentSuggestions } from "../../services/store/replenishment.service.js";
+import { handlePrismaError } from "../../utils/errorHandler.js";
 
 const replenishmentRouter = Router();
 

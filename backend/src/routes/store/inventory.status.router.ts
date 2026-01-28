@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { handlePrismaError } from "../utils/errorHandler.js";
+import { handlePrismaError } from "../../utils/errorHandler.js";
 
-import { summarizeStoreInventory } from "../services/inventory.service.js";
+import { summarizeStoreInventory } from "../../services/store/inventory.service.js";
 
 const inventoryStatusRouter = Router();
 
