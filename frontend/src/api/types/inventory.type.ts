@@ -1,0 +1,18 @@
+export type InventoryStatus =
+  "OUT OF STOCK" |
+  "LOW" |
+  "HEALTHY" |
+  "OVERSTOCKED";
+
+export type InventoryStatusItem = {
+  productId: number;
+  productName: string;
+  quantity: number;
+  parLevel: number;
+  status: InventoryStatus;
+};
+
+export type InventoryStatusResponse = {
+  storeId: string;
+  summary: InventoryStatusItem[];
+};
