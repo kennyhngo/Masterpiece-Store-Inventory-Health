@@ -1,4 +1,4 @@
-import { prisma } from "../prisma.js";
+import { prisma } from "../../prisma.js";
 
 export async function productTrend(productId: string, days: number) {
   const sinceDate = new Date();
