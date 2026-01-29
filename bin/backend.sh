@@ -1,7 +1,7 @@
 #!/bin/bash
 
 usage() {
-    echo "Usage: $0 [server]"
+    echo "Usage: $0 [server|test]"
     exit 1
 }
 
