@@ -9,8 +9,9 @@ inventoryStatusRouter.get("/:storeId/inventory-status", async (req, res) => {
   const { storeId } = req.params;
 
   try {
-    const summary = await summarizeStoreInventory(Number(storeId));
-    return res.json({ storeId, summary });
+    const storeIdAsNumber = Number(storeId);
+    const summary = await summarizeStoreInventory(storeIdAsNumber);
+    return res.status(200).json({ storeId, summary });
   } catch (error: any) {
     return handlePrismaError(res, error);
   }

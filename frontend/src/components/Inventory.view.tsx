@@ -26,7 +26,7 @@ const InventoryRow = ({ item }: InventoryRowProps) => {
 };
 
 function InventoryStatusView() {
-  const [storeId, setStoreId] = useState<string>('');
+  const [storeId, setStoreId] = useState<string>('0');
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [items, setItems] = useState<InventoryStatusItem[]>([]);
@@ -38,11 +38,11 @@ function InventoryStatusView() {
     setItems([]);
 
     try {
-      const inventoryData = await getInventoryStatus(Number(storeId));
+      const storeIdAsNumber = Number(storeId);
+      const inventoryData = await getInventoryStatus(storeIdAsNumber);
       setItems(inventoryData.summary);
     } catch (error: any) {
-      const errorMessage = (error instanceof Error) ? error.message : 'Failed to load inventory status';
-      setError(errorMessage);
+      setError(error.message ?? 'Failed to load store inventory');
     } finally {
       setLoading(false);
     }
@@ -50,18 +50,17 @@ function InventoryStatusView() {
 
   return (
     <section>
-      <h2>Store Inventory Status</h2>
       <form onSubmit={handleSubmit} style={{ marginBottom: '1rem' }}>
         <label>
           Store ID:{' '}
           <input
-            type='text'
+            type='number'
             value={storeId}
             onChange={(e) => setStoreId(e.target.value)}
             style={{ marginRight: '0.5rem' }}
           />
         </label>
-        <button type='submit' disabled={loading || !storeId.trim()}>
+        <button type='submit' disabled={loading || !storeId}>
           {loading ? 'Loading...' : 'Load Inventory'}
         </button>
       </form>

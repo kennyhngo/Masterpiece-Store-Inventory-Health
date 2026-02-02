@@ -13,7 +13,7 @@ replenishmentRouter.get("/:storeId/replenishment-suggestions", async (req, res) 
 
   try {
     const replenishmentSuggestions = await getReplenishmentSuggestions(storeId);
-    return res.json(replenishmentSuggestions);
+    return res.status(200).json(replenishmentSuggestions);
   } catch (error: any) {
     return handlePrismaError(res, error);
   }

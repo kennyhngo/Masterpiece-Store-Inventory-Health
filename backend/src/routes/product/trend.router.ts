@@ -14,8 +14,10 @@ productTrendRouter.get("/:productId/trend", async (req, res) => {
 
   try {
     const sinceDate = new Date();
+    const productIdAsNumber = Number(productId);
+
     sinceDate.setDate(sinceDate.getDate() - days);
-    const trend = await productTrend(productId, days);
+    const trend = await productTrend(productIdAsNumber, days);
     return res.json({ productId, days, trend });
   } catch (error: any) {
     return handlePrismaError(res, error);

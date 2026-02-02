@@ -1,11 +1,11 @@
 import { prisma } from "../../prisma.js";
 
-export async function productTrend(productId: string, days: number) {
+export async function productTrend(productId: number, days: number) {
   const sinceDate = new Date();
   sinceDate.setDate(sinceDate.getDate() - days);
   return await prisma.inventoryCount.findMany({
     where: {
-      productId: Number(productId),
+      productId: productId,
       date: {
         gte: sinceDate
       },
