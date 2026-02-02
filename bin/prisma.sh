@@ -10,7 +10,7 @@ if [ "$#" -ne 1 ]; then
 fi
 
 studio() {
-    echo "Studio"
+    npx prisma studio
 }
 
 cd backend
