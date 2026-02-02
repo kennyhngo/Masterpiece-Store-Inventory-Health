@@ -1,9 +1,9 @@
 import { prisma } from "../../prisma.js";
 import type { ReplenishmentResult, ReplenishmentSuggestion } from "../../types/replenishment.type.js";
 
-const MAX_TOTAL_UNITS = 100;
-const LEAD_TIME_DAYS = 3;
-const SAFETY_STOCK_MULTIPLIER = 1.2;
+export const MAX_TOTAL_UNITS = 100;
+export const LEAD_TIME_DAYS = 3;
+export const SAFETY_STOCK_MULTIPLIER = 1.2;
 
 export async function getReplenishmentSuggestions(storeId: number): Promise<ReplenishmentResult> {
   // Step 1: Fetch inventory count per product in store
@@ -18,7 +18,7 @@ export async function getReplenishmentSuggestions(storeId: number): Promise<Repl
   let totalSuggested = 0;
   const suggestions = inventory.map((item) => {
     const { product, quantity } = item;
-    if (quantity > product.parLevel) {
+    if (quantity >= product.parLevel) {
       return null;
     }
 
