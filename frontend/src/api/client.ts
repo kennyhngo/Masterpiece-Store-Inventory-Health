@@ -5,8 +5,17 @@ const BASE_URL = '';
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `Request failed with status ${res.status}`);
+    let message = `Error ${res.status}: ${res.statusText}`;
+
+    // Attempt to parse body as JSON, otherwise get raw text
+    try {
+      const data = await res.json();
+      message = data.error || data.message || message;
+    } catch {
+      const text = await res.text().catch(() => '');
+      if (text) message = text;
+    }
+    throw new Error(message);
   }
   return res.json() as Promise<T>;
 }
