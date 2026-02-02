@@ -1,7 +1,7 @@
 import type { InventoryStatusResponse } from "./types/inventory.type";
 import type { ProductTrendResponse } from "./types/product.type";
 
-const BASE_URL = '';
+const BASE_URL = '/api';
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
