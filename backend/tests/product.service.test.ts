@@ -21,7 +21,7 @@ describe('productTrend', () => {
   });
 
   it('should query inventory counts for the last 7 days', async () => {
-    const productId = "101";
+    const productId = 101;
     const days = 7;
 
     const mockData = [{ date: new Date(), quantity: 10 }];
