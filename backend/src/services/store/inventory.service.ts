@@ -24,7 +24,7 @@ export async function summarizeStoreInventory(storeId: number) {
   });
 
   if (!store) {
-    throw new AppError("Store not found", "P2003");
+    throw new AppError("Store not found", "STORE_NOT_FOUND", 404);
   }
 
   const latestCounts = await prisma.inventoryCount.findMany({
