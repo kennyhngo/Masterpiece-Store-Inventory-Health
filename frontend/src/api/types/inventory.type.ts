@@ -16,3 +16,12 @@ export type InventoryStatusResponse = {
   storeId: string;
   summary: InventoryStatusItem[];
 };
+
+export interface InventorySubmission {
+  storeId: number;
+  date: Date;
+  counts: Array<{
+    productId: number;
+    quantity: number;
+  }>;
+}

@@ -1,4 +1,4 @@
-import type { InventoryStatusResponse } from "./types/inventory.type";
+import type { InventoryStatusResponse, InventorySubmission } from "./types/inventory.type";
 import type { ProductTrendResponse } from "./types/product.type";
 
 const BASE_URL = '/api';
@@ -34,4 +34,14 @@ export async function getProductTrend(productId: number, days: number) {
   const params = new URLSearchParams({ days: String(days) });
   const res = await fetch(`${BASE_URL}/products/${productId}/trend?${params.toString()}`);
   return handleResponse<ProductTrendResponse>(res);
+}
+
+export async function submitInventoryCounts(
+  submission: InventorySubmission
+): Promise<{ message: string; recordsCreated: number; }> {
+  return fetch(`${BASE_URL}/inventory-counts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(submission),
+  }).then((res) => handleResponse<{ message: string; recordsCreated: number; }>(res));
 }

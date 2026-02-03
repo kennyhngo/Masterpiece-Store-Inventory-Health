@@ -3,8 +3,9 @@ import './App.css';
 
 import InventoryStatusView from './components/Inventory.view';
 import ProductTrendView from './components/productTrend.view';
+import InventorySubmissionView from './components/inventorySubmission.view';
 
-type View = 'inventory' | 'trend';
+type View = 'inventory' | 'trend' | 'submit';
 
 function App() {
   const [view, setView] = useState<View>('inventory');
@@ -25,11 +26,18 @@ function App() {
           >
             Product Trend
           </button>
+          <button
+            onClick={() => setView('submit')}
+          >
+            Submit Daily Counts
+          </button>
         </nav>
       </header>
 
       <main>
-        {view === 'inventory' ? <InventoryStatusView /> : <ProductTrendView />}
+        {view === "inventory" && <InventoryStatusView />}
+        {view === "trend" && <ProductTrendView />}
+        {view === "submit" && <InventorySubmissionView />}
       </main>
     </div>
   );
