@@ -8,24 +8,31 @@ The system allows:
 - Generate replenishment suggestions based on current stock and constraints
 
 ## Tech Stack
-### Database
-- PostgreSQL
+
+### Architecture
+N-tier, client-server.
+
 ### Backend
-- Node.js
-- TypeScript
-- Express
-- Prisma ORM
+| function | choice    |
+| -------- | --------- |
+| language | [![TSX](https://img.shields.io/badge/TSX-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html) |
+| DB       | [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/docs/current/tutorial-start.html) |
+| orm      | [![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io/docs/getting-started) |
+| router   | [![ExpressJS](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white)](https://expressjs.com/en/starter/installing.html) |
+| runtime  | [![Bun.sh](https://img.shields.io/badge/Bun.sh-000000?logo=bun&logoColor=white)](https://bun.sh/docs/installation) |
+
 ### Frontend
-- React
-- TypeScript
-- Vite
+| function | choice |
+| -------- | ------ |
+| language | [![TSX](https://img.shields.io/badge/TSX-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html) |
+| ui lib   | [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev/learn) |
+| bundler  | [![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=FFD62E)](https://vitejs.dev/guide/) |
 
 ## Setup
 ### Prerequisites
 - Clone repo
-- Node.js (v20.19.0+)
-- bun
-- PostgreSQL
+- https://bun.sh
+- PostgreSQL : or better still, Docker, and use the suggested `docker run` command here:
 
 > if you have not done so, you should create a postgres environment with an empty database called `inventory_health`
 > you could use docker and the following commands:
