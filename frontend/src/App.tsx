@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './App.css';
 
 import InventoryStatusView from './components/Inventory.view';
+import { AppData } from './components/Inventory.view';
 import ProductTrendView from './components/productTrend.view';
 import InventorySubmissionView from './components/inventorySubmission.view';
+
+
 
 type View = 'inventory' | 'trend' | 'submit';
 
 function App() {
   const [view, setView] = useState<View>('inventory');
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    AppData.refreshStores().then(() => setLoaded(true));
+  }, []);
 
   return (
     <div style={{ fontFamily: 'system-ui, sans-serif', padding: '1rem' }}>
@@ -18,6 +25,7 @@ function App() {
         <nav style={{ marginTop: '0.5rem' }}>
           <button
             onClick={() => setView('inventory')}
+            disabled={!loaded}
           >
             Store Inventory Status
           </button>

@@ -1,10 +1,25 @@
 import { useState, type SubmitEvent } from 'react';
-import { getInventoryStatus } from '../api/client';
+import * as api from '../api/client';
 import type { InventoryStatus, InventoryStatusItem } from '../api/types/inventory.type';
 
 interface InventoryRowProps {
   item: InventoryStatusItem;
 }
+
+interface Store {
+  id: number;
+  name: string;
+}
+
+const refreshStores = async () => {
+  AppData.STORES = await api.getStores();
+};
+
+export const AppData = {
+  STORES: [] as Store[],
+  refreshStores,
+};
+
 
 const STATUS_COLORS: Record<InventoryStatus, string> = {
   'OUT OF STOCK': 'red',
@@ -33,13 +48,14 @@ function InventoryStatusView() {
 
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
+    if (!storeId) return;
+
     setLoading(true);
     setError(null);
     setItems([]);
 
     try {
-      const storeIdAsNumber = Number(storeId);
-      const inventoryData = await getInventoryStatus(storeIdAsNumber);
+      const inventoryData = await api.getInventoryStatus(Number(storeId));
       setItems(inventoryData.summary);
     } catch (error: any) {
       setError(error.message ?? 'Failed to load store inventory');
@@ -52,13 +68,13 @@ function InventoryStatusView() {
     <section>
       <form onSubmit={handleSubmit} style={{ marginBottom: '1rem' }}>
         <label>
-          Store ID:{' '}
-          <input
-            type='number'
-            value={storeId}
-            onChange={(e) => setStoreId(e.target.value)}
-            style={{ marginRight: '0.5rem' }}
-          />
+          Store Name:{' '}
+          <select value={storeId} onChange={(e) => setStoreId(e.target.value)} >
+            <option value=''>Select Store</option>
+            {AppData.STORES.map((store) => (
+                <option key={store.id} value={store.id}>{store.name}</option>
+              ))}
+          </select>
         </label>
         <button type='submit' disabled={loading || !storeId}>
           {loading ? 'Loading...' : 'Load Inventory'}

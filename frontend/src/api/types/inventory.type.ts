@@ -25,3 +25,8 @@ export interface InventorySubmission {
     quantity: number;
   }>;
 }
+
+export interface Store {
+  id: number;
+  name: string;
+}
