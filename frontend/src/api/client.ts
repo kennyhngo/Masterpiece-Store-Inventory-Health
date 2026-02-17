@@ -1,4 +1,4 @@
-import type { InventoryStatusResponse, InventorySubmission } from "./types/inventory.type";
+import type { Store, InventorySubmission, InventoryStatusResponse } from "./types/inventory.type";
 import type { ProductTrendResponse } from "./types/product.type";
 
 const BASE_URL = '/api';
@@ -44,4 +44,9 @@ export async function submitInventoryCounts(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(submission),
   }).then((res) => handleResponse<{ message: string; recordsCreated: number; }>(res));
+}
+
+export async function getStores() {
+  const res = await fetch(`${BASE_URL}/stores/get-names`);
+  return handleResponse<Store[]>(res);
 }
